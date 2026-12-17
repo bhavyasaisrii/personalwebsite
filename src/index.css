@@ -1,0 +1,173 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-display: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: #060818;
+    color: #f5f3ff;
+  }
+
+  .font-serif-heading {
+    font-family: var(--font-serif);
+  }
+
+  body {
+    letter-spacing: 0.01em;
+    overflow-x: hidden;
+  }
+
+  /* Custom miniature character cursor: only hide native cursor on fine-pointer non-touch devices when loaded & active */
+  @media (pointer: fine) {
+    html.cosmic-cursor-active,
+    html.cosmic-cursor-active body,
+    html.cosmic-cursor-active a,
+    html.cosmic-cursor-active button,
+    html.cosmic-cursor-active [role="button"] {
+      cursor: none;
+    }
+
+    html.cosmic-cursor-active input,
+    html.cosmic-cursor-active textarea,
+    html.cosmic-cursor-active select {
+      cursor: text;
+    }
+  }
+}
+
+/* Compositor-only cosmic animations */
+@keyframes orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes planet-drift {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes pose-enter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-orbit-slow {
+  animation: orbit-spin 42s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: orbit-spin-reverse 28s linear infinite;
+}
+
+.animate-gentle-float {
+  animation: gentle-float 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.animate-planet-drift {
+  animation: planet-drift 11s ease-in-out infinite;
+}
+
+.animate-pose-enter {
+  animation: pose-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes cell-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes confetti-float {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -14px, 0) rotate(0deg) scale(0.8);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) rotate(220deg) scale(1);
+  }
+}
+
+.animate-cell-pop {
+  animation: cell-pop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-confetti-float {
+  animation: confetti-float 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-gentle-float,
+  .animate-planet-drift,
+  .animate-pose-enter,
+  .animate-cell-pop,
+  .animate-confetti-float {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
