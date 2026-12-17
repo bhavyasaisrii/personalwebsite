@@ -48,12 +48,12 @@ export function QrPreviewModal({ open, qrImageSrc, onClose }: QrPreviewModalProp
           Buy Me a Drink ☕
         </h3>
 
-        <div className="mt-5 mx-auto inline-flex items-center justify-center rounded-2xl bg-white p-4 shadow-[0_16px_48px_rgba(244,114,182,0.2)]">
+        <div className="mt-5 mx-auto inline-flex items-center justify-center overflow-hidden rounded-2xl border border-[#C4B5FD]/30 bg-[#050712] p-2.5 shadow-[0_16px_48px_rgba(244,114,182,0.22)]">
           <img
             src={qrImageSrc}
             alt="Uploaded UPI QR scanner code for Buy Me a Drink"
             referrerPolicy="no-referrer"
-            className="max-h-[60vh] w-72 h-72 sm:w-80 sm:h-80 object-contain"
+            className="max-h-[70vh] w-auto max-w-full rounded-xl object-contain"
           />
         </div>
 

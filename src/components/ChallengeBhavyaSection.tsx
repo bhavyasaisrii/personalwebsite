@@ -488,15 +488,15 @@ export function ChallengeBhavyaSection({
                         type="button"
                         onClick={onOpenQrZoom}
                         aria-label="Enlarge UPI QR scanner image"
-                        className="group relative rounded-2xl bg-white p-3.5 shadow-[0_12px_40px_rgba(244,114,182,0.22)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047]"
+                        className="group relative overflow-hidden rounded-2xl border border-[#C4B5FD]/30 bg-[#050712] p-2 shadow-[0_12px_40px_rgba(244,114,182,0.22)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047]"
                       >
                         <img
                           src={qrImageSrc}
                           alt="Bhavya Sai Sri uploaded UPI QR scanner"
                           referrerPolicy="no-referrer"
-                          className="h-56 w-56 sm:h-64 sm:w-64 object-contain"
+                          className="h-76 w-auto max-w-full sm:h-88 rounded-xl object-contain"
                         />
-                        <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-[#060818]/90 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                        <span className="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 rounded-lg bg-[#060818]/90 border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                           <Eye className="w-3 h-3 text-[#F472B6]" aria-hidden="true" />
                           <span>Enlarge</span>
                         </span>

@@ -5,6 +5,7 @@ import { SectionLayout } from './SectionLayout';
 interface BuyMeADrinkSectionProps {
   qrImageSrc: string | null;
   qrFileName?: string;
+  isCustomUpload?: boolean;
   onUploadQr: (file: File) => void;
   onRemoveQr: () => void;
   onOpenZoom: () => void;
@@ -13,6 +14,7 @@ interface BuyMeADrinkSectionProps {
 export function BuyMeADrinkSection({
   qrImageSrc,
   qrFileName,
+  isCustomUpload = false,
   onUploadQr,
   onRemoveQr,
   onOpenZoom,
@@ -85,15 +87,15 @@ export function BuyMeADrinkSection({
                   type="button"
                   onClick={onOpenZoom}
                   aria-label="Enlarge UPI QR scanner image"
-                  className="group relative rounded-2xl bg-white p-3.5 shadow-[0_12px_40px_rgba(244,114,182,0.18)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0E26]"
+                  className="group relative overflow-hidden rounded-2xl border border-[#C4B5FD]/30 bg-[#050712] p-2 shadow-[0_12px_40px_rgba(244,114,182,0.2)] transition-transform duration-200 hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FDE047] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0B0E26]"
                 >
                   <img
                     src={qrImageSrc}
                     alt="Bhavya Sai Sri UPI QR scanner"
                     referrerPolicy="no-referrer"
-                    className="h-56 w-56 sm:h-64 sm:w-64 object-contain"
+                    className="h-80 w-auto max-w-full sm:h-96 rounded-xl object-contain"
                   />
-                  <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg bg-[#060818]/90 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
+                  <span className="pointer-events-none absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 rounded-lg bg-[#060818]/90 border border-white/15 px-2.5 py-1 text-[11px] font-medium text-white opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
                     <Eye className="w-3 h-3 text-[#F472B6]" aria-hidden="true" />
                     <span>Click to enlarge</span>
                   </span>
@@ -125,15 +127,17 @@ export function BuyMeADrinkSection({
                     <span>Replace QR</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={onRemoveQr}
-                    aria-label={qrFileName ? `Remove ${qrFileName}` : 'Remove uploaded QR image'}
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs text-[#C4B5FD]/80 hover:border-[#F472B6]/40 hover:text-[#F9A8D4] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F472B6]"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Remove</span>
-                  </button>
+                  {isCustomUpload && (
+                    <button
+                      type="button"
+                      onClick={onRemoveQr}
+                      aria-label={qrFileName ? `Reset from ${qrFileName}` : 'Reset to default QR image'}
+                      className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-white/10 px-3 py-2 text-xs text-[#C4B5FD]/80 hover:border-[#F472B6]/40 hover:text-[#F9A8D4] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F472B6]"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Reset</span>
+                    </button>
+                  )}
                 </div>
               </>
             ) : (

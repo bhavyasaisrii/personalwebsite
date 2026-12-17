@@ -45,6 +45,7 @@ const SECTION_IDS = [
 
 const CERT_STORAGE_KEY = 'bhavya_uploaded_certificates_v1';
 const QR_STORAGE_KEY = 'bhavya_upi_qr_image_v1';
+const DEFAULT_UPI_QR_SRC = '/assets/aistudio/image_6cf06a4e.png';
 
 interface UploadedQrFile {
   name: string;
@@ -66,6 +67,7 @@ export default function App() {
       return null;
     }
   });
+  const activeQrSrc = uploadedQr?.dataUrl ?? DEFAULT_UPI_QR_SRC;
 
   const [uploadedCertificates, setUploadedCertificates] = useState<
     Record<string, UploadedCertificateFile>
@@ -197,7 +199,7 @@ export default function App() {
         <HeroSection onOpenResume={() => setResumeOpen(true)} />
         <AboutSection />
         <ChallengeBhavyaSection
-          qrImageSrc={uploadedQr?.dataUrl ?? null}
+          qrImageSrc={activeQrSrc}
           onUploadQr={handleQrFileSelected}
           onOpenQrZoom={() => setQrZoomOpen(true)}
         />
@@ -220,8 +222,9 @@ export default function App() {
         <LetsBuildSection />
         <ContactSection />
         <BuyMeADrinkSection
-          qrImageSrc={uploadedQr?.dataUrl ?? null}
+          qrImageSrc={activeQrSrc}
           qrFileName={uploadedQr?.name}
+          isCustomUpload={Boolean(uploadedQr)}
           onUploadQr={handleQrFileSelected}
           onRemoveQr={handleRemoveQr}
           onOpenZoom={() => setQrZoomOpen(true)}
@@ -290,7 +293,7 @@ export default function App() {
       <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
       <QrPreviewModal
         open={qrZoomOpen}
-        qrImageSrc={uploadedQr?.dataUrl ?? null}
+        qrImageSrc={activeQrSrc}
         onClose={() => setQrZoomOpen(false)}
       />
     </div>
