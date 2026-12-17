@@ -214,16 +214,18 @@ export function ExperienceEducationSection({
                       {edu.period}
                     </span>
                   )}
+                </div>
+
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-sm font-medium text-[#DDD6FE]">
+                    {edu.institution}
+                  </p>
                   {edu.score && (
                     <span className="font-mono text-xs text-[#F9A8D4] tabular-nums whitespace-nowrap">
                       {edu.score}
                     </span>
                   )}
                 </div>
-
-                <p className="mt-1 text-sm font-medium text-[#DDD6FE]">
-                  {edu.institution}
-                </p>
               </article>
             ))}
           </div>

@@ -70,7 +70,7 @@ export const PROFILE = {
 };
 
 export const HERO_HIGHLIGHTS = [
-  { label: 'Degree', value: 'B.Tech CSE', detail: 'KLH University (2024 – 2028)' },
+  { label: 'Degree', value: 'B.Tech CSE', detail: 'KLH University · CGPA: 9.2' },
   { label: 'Pinned Repository', value: 'AgentFlow', detail: 'Multi-Agent AI Workflow' },
   { label: 'Certifications', value: 'AWS & Azure AI', detail: 'Cloud & AI Fundamentals' },
   { label: 'Internship', value: 'Deloitte', detail: 'Virtual Internship' },
@@ -117,6 +117,7 @@ export const EDUCATION_TIMELINE: EducationEntry[] = [
     level: 'B.Tech – Computer Science and Engineering',
     institution: 'KLH University',
     period: '2024 – 2028',
+    score: 'CGPA: 9.2',
     poseId: 'notes',
   },
   {
@@ -291,7 +292,7 @@ ABOUT
 I'm Bhavya Sai Sri, a Computer Science Engineering undergraduate passionate about Artificial Intelligence, Data Science and building meaningful technology solutions. I enjoy exploring new technologies, developing projects, participating in technical activities and continuously improving my skills.
 
 EDUCATION
-- B.Tech – Computer Science and Engineering | KLH University (2024 – 2028)
+- B.Tech – Computer Science and Engineering | KLH University (2024 – 2028) | CGPA: 9.2
 - Intermediate | Sri Chaitanya | Score: 8.0/10
 - School Education | Sri Chaitanya | Score: 506/600
 
