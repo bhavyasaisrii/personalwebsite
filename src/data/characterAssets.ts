@@ -13,7 +13,8 @@ export type CharacterPoseId =
   | 'idea'
   | 'casual'
   | 'tablet'
-  | 'heart';
+  | 'heart'
+  | 'aboutGreen';
 
 export interface CharacterAsset {
   id: CharacterPoseId;
@@ -169,6 +170,15 @@ export const CHARACTER_ASSETS: Record<CharacterPoseId, CharacterAsset> = {
     accentColor: '#EC4899',
     recommendedSection: 'Contact',
     isPrimaryReference: true,
+  },
+  aboutGreen: {
+    id: 'aboutGreen',
+    src: '/assets/characters/16-wave-green-suit.png',
+    label: 'Warm Greeting (Green Suit)',
+    mood: 'Approachable',
+    alt: 'Illustrated character of Bhavya Sai Sri smiling and waving warmly in an emerald green blazer',
+    accentColor: '#34D399',
+    recommendedSection: 'About',
   },
 };
 

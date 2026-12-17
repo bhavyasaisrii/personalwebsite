@@ -34,6 +34,8 @@ export interface ExperienceEntry {
   title: string;
   organization: string;
   category: string;
+  period?: string;
+  summary?: string;
   certificateId: string;
   poseId: CharacterPoseId;
 }
@@ -73,7 +75,7 @@ export const HERO_HIGHLIGHTS = [
   { label: 'Degree', value: 'B.Tech CSE', detail: 'KLH University · CGPA: 9.2' },
   { label: 'Pinned Repository', value: 'AgentFlow', detail: 'Multi-Agent AI Workflow' },
   { label: 'Certifications', value: 'AWS & Azure AI', detail: 'Cloud & AI Fundamentals' },
-  { label: 'Internship', value: 'Deloitte', detail: 'Virtual Internship' },
+  { label: 'Internship', value: 'Deloitte', detail: 'Data Analytics Simulation' },
 ];
 
 /**
@@ -123,7 +125,7 @@ export const EDUCATION_TIMELINE: EducationEntry[] = [
   {
     id: 'intermediate-sc',
     level: 'Intermediate',
-    institution: 'Sri Chaitanya',
+    institution: 'Aakash Institute',
     score: 'Score: 8.0/10',
     poseId: 'reading',
   },
@@ -203,9 +205,11 @@ export interface ActivityItem {
 export const EXPERIENCES: ExperienceEntry[] = [
   {
     id: 'deloitte-virtual-internship',
-    title: 'Deloitte – Virtual Internship',
-    organization: 'Deloitte',
+    title: 'Deloitte – Data Analytics Job Simulation',
+    organization: 'Deloitte (Issued via Forage)',
     category: 'Virtual Internship',
+    period: 'January 2026 – March 2026',
+    summary: 'Completed practical tasks in Data analysis and Forensic technology.',
     certificateId: 'deloitte-cert',
     poseId: 'celebrate',
   },
@@ -276,9 +280,13 @@ export const INITIAL_CERTIFICATIONS: CertificationItem[] = [
   },
   {
     id: 'deloitte-cert',
-    title: 'Deloitte Virtual Internship Certificate',
-    issuer: 'Deloitte',
-    allowsUpload: true,
+    title: 'Deloitte – Data Analytics Job Simulation',
+    issuer: 'Deloitte · Issued by Forage',
+    issueDate: 'March 4, 2026',
+    validationNumber: 'jW6PNhAqPH4Yfw2S3',
+    credentialId: '697756d838ec8aba41f3296a',
+    imageSrc: '/assets/aistudio/image_b11a1cac.png',
+    allowsUpload: false,
   },
 ];
 
@@ -293,7 +301,7 @@ I'm Bhavya Sai Sri, a Computer Science Engineering undergraduate passionate abou
 
 EDUCATION
 - B.Tech – Computer Science and Engineering | KLH University (2024 – 2028) | CGPA: 9.2
-- Intermediate | Sri Chaitanya | Score: 8.0/10
+- Intermediate | Aakash Institute | Score: 8.0/10
 - School Education | Sri Chaitanya | Score: 506/600
 
 FEATURED PINNED PROJECT
@@ -304,11 +312,12 @@ AgentFlow — Multi-Agent AI Workflow Automation
 - Coordinates five specialized agents (Manager, Research, Analysis, Execution, Reviewer) to process tasks and generate structured results.
 
 EXPERIENCE
-- Deloitte – Virtual Internship (Category: Virtual Internship)
+- Deloitte – Data Analytics Job Simulation (Virtual Internship · January 2026 – March 2026) · Practical tasks in Data analysis & Forensic technology
 
 CERTIFICATIONS
 - AWS Certified Cloud Practitioner (Validation: 336de560a6d141489295c7a872d44979)
 - Microsoft Certified: Azure AI Fundamentals (AI-900) (Credential ID: 64C4A0B5B6AD7F26)
+- Deloitte – Data Analytics Job Simulation (Issued March 4, 2026 · Verification: 697756d838ec8aba41f3296a)
 - NVIDIA – Fundamentals of Accelerated Data Science
 
 PROFESSIONAL SKILLS

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Award, Check, Edit3, Eye, Upload } from 'lucide-react';
-import { EDUCATION_TIMELINE, EXPERIENCES } from '../data/portfolioData';
+import { EDUCATION_TIMELINE, EXPERIENCES, INITIAL_CERTIFICATIONS } from '../data/portfolioData';
 import { SectionLayout } from './SectionLayout';
 
 export interface UploadedCertificateFile {
@@ -70,6 +70,8 @@ export function ExperienceEducationSection({
           <div className="space-y-5">
             {EXPERIENCES.map((exp) => {
               const uploadedCert = uploadedCertificates[exp.certificateId];
+              const linkedCert = INITIAL_CERTIFICATIONS.find((c) => c.id === exp.certificateId);
+              const hasCert = Boolean(linkedCert?.imageSrc || uploadedCert);
               const savedNote = optionalNotes[exp.id];
               const isEditing = editingId === exp.id;
 
@@ -79,11 +81,23 @@ export function ExperienceEducationSection({
                   className="rounded-2xl border border-[#C4B5FD]/20 bg-[#0B0E26]/75 backdrop-blur-md p-6 sm:p-7 transition-colors duration-150 hover:border-[#F472B6]/40 space-y-4"
                 >
                   <div>
-                    <p className="text-xs font-medium text-[#F472B6]">{exp.category}</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-xs font-medium text-[#F472B6]">{exp.category}</p>
+                      {exp.period && (
+                        <span className="font-mono text-xs text-[#C4B5FD]/80 tabular-nums">
+                          {exp.period}
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-1.5 font-serif-heading text-2xl font-bold text-[#F5F3FF]">
                       {exp.title}
                     </h3>
                     <p className="mt-1 text-sm text-[#DDD6FE]">{exp.organization}</p>
+                    {exp.summary && (
+                      <p className="mt-2.5 text-sm leading-relaxed text-[#C4B5FD]/90">
+                        {exp.summary}
+                      </p>
+                    )}
                   </div>
 
                   {isEditing ? (
@@ -127,7 +141,7 @@ export function ExperienceEducationSection({
                   ) : null}
 
                   <div className="flex flex-wrap items-center gap-3 pt-1">
-                    {uploadedCert ? (
+                    {hasCert ? (
                       <button
                         type="button"
                         onClick={() => onViewCertificate(exp.certificateId)}

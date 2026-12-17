@@ -21,7 +21,7 @@ const FOCUS_PILLARS = [
 
 export function AboutSection() {
   return (
-    <SectionLayout id="about" poseId="coffee">
+    <SectionLayout id="about" poseId="aboutGreen">
       <div className="space-y-6">
         <div>
           <p className="text-sm font-medium text-[#F472B6]">About Me</p>
