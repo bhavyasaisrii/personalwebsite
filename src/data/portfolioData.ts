@@ -1,32 +1,29 @@
-import { CharacterPoseId } from './characterAssets';
+export type ProjectCategory = 'ai-agents' | 'security-systems' | 'data-science';
 
-export interface PinnedProject {
+export interface ProjectItem {
   id: string;
   name: string;
   subtitle: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  featured: boolean;
   description: string;
+  architectureSummary: string;
   technologies: string[];
   githubUrl: string;
   liveDemoUrl?: string;
   frontendUrl?: string;
   backendUrl?: string;
-  agents?: { name: string; responsibility: string }[];
-  poseId: CharacterPoseId;
+  highlights: string[];
+  pipelineSteps: { label: string; detail: string }[];
 }
 
-export interface EducationEntry {
+export interface SkillCategory {
   id: string;
-  level: string;
-  institution: string;
-  period?: string;
-  score?: string;
-  poseId: CharacterPoseId;
-}
-
-export interface ProfessionalSkill {
-  id: string;
-  name: string;
-  description: string;
+  index: string;
+  title: string;
+  summary: string;
+  skills: string[];
 }
 
 export interface ExperienceEntry {
@@ -34,10 +31,19 @@ export interface ExperienceEntry {
   title: string;
   organization: string;
   category: string;
-  period?: string;
-  summary?: string;
+  period: string;
+  summary: string;
+  deliverables: string[];
   certificateId: string;
-  poseId: CharacterPoseId;
+}
+
+export interface EducationEntry {
+  id: string;
+  level: string;
+  institution: string;
+  period?: string;
+  score: string;
+  focus?: string;
 }
 
 export interface CertificationItem {
@@ -55,39 +61,124 @@ export interface CertificationItem {
   allowsUpload: boolean;
 }
 
+export interface ActivityItem {
+  id: string;
+  index: string;
+  title: string;
+  category: string;
+  description: string;
+}
+
+export interface AboutHighlight {
+  label: string;
+  value: string;
+  detail: string;
+}
+
 export const PROFILE = {
+  greeting: 'Software Engineering · AI · Data Science',
   name: 'Bhavya Sai Sri',
-  subtitle: 'B.Tech CSE | AI Enthusiast',
-  headline: 'Building meaningful AI & full-stack technology solutions.',
-  heroSummary:
-    'Computer Science Engineering undergraduate at KLH University passionate about Artificial Intelligence, Data Science, and crafting thoughtful software systems.',
-  aboutHeading: 'A Little About Me',
+  headline: 'Engineering intelligent AI workflows, code-security systems, and data-driven software.',
+  role: 'B.Tech Computer Science & Engineering · KLH University',
+  heroDescription:
+    'Undergraduate software developer focused on multi-agent LLM orchestration, automated static code analysis, and predictive machine learning—building reliable full-stack applications with Python, FastAPI, React, and modern cloud infrastructure.',
+  aboutHeading: 'Precision across data, systems, and interfaces.',
   aboutParagraph:
-    "I'm Bhavya Sai Sri, a Computer Science Engineering undergraduate passionate about Artificial Intelligence, Data Science and building meaningful technology solutions. I enjoy exploring new technologies, developing projects, participating in technical activities and continuously improving my skills.",
+    "I'm Bhavya Sai Sri, a Computer Science Engineering undergraduate at KLH University (2024–2028) passionate about Artificial Intelligence, Data Science, and building meaningful software solutions. I enjoy translating complex workflows—from multi-agent orchestration to static security analysis and credit-risk modeling—into clean, dependable applications.",
+  aboutSecondary:
+    'Alongside academic coursework (9.2 CGPA) and cloud credentials from AWS and Microsoft Azure, I continuously deepen my engineering fundamentals through practical builds, forensic data analytics simulations, and visual arts.',
   email: 'bandarupallibhavya30@gmail.com',
-  location: 'KLH University · B.Tech CSE (2024 – 2028)',
   githubUsername: 'bhavyasaisrii',
   githubUrl: 'https://github.com/bhavyasaisrii',
   linkedinUrl: 'https://www.linkedin.com/in/bhavya-bandarupalli-a948bb385/',
+  location: 'India · Open to SWE, AI & Data Science Internships',
 };
 
-export const HERO_HIGHLIGHTS = [
-  { label: 'Degree', value: 'B.Tech CSE', detail: 'KLH University · CGPA: 9.2' },
-  { label: 'Pinned Repository', value: 'AgentFlow', detail: 'Multi-Agent AI Workflow' },
-  { label: 'Certifications', value: 'AWS & Azure AI', detail: 'Cloud & AI Fundamentals' },
-  { label: 'Internship', value: 'Deloitte', detail: 'Data Analytics Simulation' },
+export const ABOUT_HIGHLIGHTS: AboutHighlight[] = [
+  {
+    label: 'Academic Standing',
+    value: 'B.Tech CSE · 9.2 CGPA',
+    detail: 'KLH University · Class of 2028',
+  },
+  {
+    label: 'Core Engineering',
+    value: 'AI, ML & Backend',
+    detail: 'FastAPI, LangGraph, Gemini API, Scikit-style ML workflows',
+  },
+  {
+    label: 'Cloud Foundations',
+    value: 'AWS & Azure AI-900',
+    detail: 'Verified Cloud Practitioner & AI Fundamentals',
+  },
+  {
+    label: 'Industry Simulation',
+    value: 'Deloitte Data Analytics',
+    detail: 'Data Analysis & Forensic Technology (Forage)',
+  },
+];
+
+export const SKILL_CATEGORIES: SkillCategory[] = [
+  {
+    id: 'programming',
+    index: '01',
+    title: 'Programming',
+    summary: 'Core algorithmic thinking, object-oriented design, and procedural systems programming.',
+    skills: ['Python', 'Java', 'C'],
+  },
+  {
+    id: 'ai-data-science',
+    index: '02',
+    title: 'AI & Data Science',
+    summary: 'Multi-agent orchestration, exploratory data analysis, predictive modeling, and evaluation.',
+    skills: [
+      'Machine Learning',
+      'Data Science',
+      'LangGraph',
+      'Google Gemini API',
+      'Pandas',
+      'NumPy',
+      'Matplotlib',
+    ],
+  },
+  {
+    id: 'web-development',
+    index: '03',
+    title: 'Frontend Engineering',
+    summary: 'Responsive component architecture, accessible interfaces, and interactive dashboards.',
+    skills: ['React', 'JavaScript', 'HTML', 'CSS'],
+  },
+  {
+    id: 'backend-databases',
+    index: '04',
+    title: 'Backend & Databases',
+    summary: 'Typed REST APIs, static analyzer integration, ORM migrations, and relational modeling.',
+    skills: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'SQL', 'MySQL'],
+  },
+  {
+    id: 'cloud-devops',
+    index: '05',
+    title: 'Cloud & Tooling',
+    summary: 'Cloud fundamentals, containerized database environments, static checks, and version control.',
+    skills: ['AWS', 'Microsoft Azure', 'Google Cloud', 'Docker', 'Git & GitHub'],
+  },
 ];
 
 /**
- * Strictly reflects ONLY the actual pinned repository retrieved from https://github.com/bhavyasaisrii
+ * Grounded strictly in verified repositories from https://github.com/bhavyasaisrii
+ * and existing portfolio metadata. No fabricated metrics or unverified demo URLs.
  */
-export const PINNED_PROJECTS: PinnedProject[] = [
+export const PROJECTS: ProjectItem[] = [
   {
     id: 'agentflow',
     name: 'AgentFlow',
     subtitle: 'Multi-Agent AI Workflow Automation',
+    category: 'ai-agents',
+    categoryLabel: 'Multi-Agent AI · Full-Stack',
+    featured: true,
     description:
-      'An AI-powered multi-agent application that coordinates five specialized agents—Manager, Research, Analysis, Execution, and Reviewer—to process complex user tasks and generate structured results through a web dashboard.',
+      'An AI-powered multi-agent application that coordinates five specialized agents—Manager, Research, Analysis, Execution, and Reviewer—to decompose complex user tasks and deliver structured results through a web dashboard.',
+    architectureSummary:
+      'React + Vite frontend communicates with a FastAPI orchestration service backed by LangGraph and the Google Gemini API.',
     technologies: [
       'React.js',
       'Vite',
@@ -102,147 +193,144 @@ export const PINNED_PROJECTS: PinnedProject[] = [
     liveDemoUrl: 'https://agentflow-b1e.pages.dev',
     frontendUrl: 'https://github.com/bhavyasaisrii/AgentFlow/tree/main/frontend',
     backendUrl: 'https://github.com/bhavyasaisrii/AgentFlow/tree/main/backend',
-    agents: [
-      { name: 'Manager', responsibility: 'Coordinates task processing across specialized agents' },
-      { name: 'Research', responsibility: 'Gathers relevant context and supporting information' },
-      { name: 'Analysis', responsibility: 'Analyzes gathered information and synthesizes findings' },
-      { name: 'Execution', responsibility: 'Produces structured requested outputs' },
-      { name: 'Reviewer', responsibility: 'Reviews output quality and completeness before delivery' },
+    highlights: [
+      'Pinned flagship repository on GitHub with live Cloudflare Pages frontend and Render FastAPI deployment.',
+      'Transparent per-agent execution trace exposing Manager, Research, Analysis, Execution, and Reviewer outputs.',
+      'Clean separation between frontend workspace and FastAPI multi-agent backend.',
     ],
-    poseId: 'coding',
+    pipelineSteps: [
+      { label: 'Manager', detail: 'Decomposes task & coordinates handoffs' },
+      { label: 'Research', detail: 'Gathers structured context & signals' },
+      { label: 'Analysis', detail: 'Synthesizes findings & patterns' },
+      { label: 'Execution', detail: 'Produces concrete requested output' },
+      { label: 'Reviewer', detail: 'Verifies quality & completeness' },
+    ],
+  },
+  {
+    id: 'pr-guardian',
+    name: 'PR Guardian',
+    subtitle: 'AI-Powered Code Review and Security Platform',
+    category: 'security-systems',
+    categoryLabel: 'Developer Tooling · Backend',
+    featured: true,
+    description:
+      'A backend code review and security analysis platform combining deterministic static analyzers (Ruff and Semgrep) with Google GenAI evaluation, persisted via SQLAlchemy, Alembic migrations, and containerized PostgreSQL.',
+    architectureSummary:
+      'FastAPI service layer running Ruff & Semgrep analyzer modules alongside Google GenAI code review and PostgreSQL persistence.',
+    technologies: [
+      'Python',
+      'FastAPI',
+      'SQLAlchemy',
+      'Alembic',
+      'PostgreSQL',
+      'Docker Compose',
+      'Google GenAI',
+      'Ruff',
+      'Semgrep',
+      'Pytest',
+    ],
+    githubUrl: 'https://github.com/bhavyasaisrii/PRGuardian',
+    backendUrl: 'https://github.com/bhavyasaisrii/PRGuardian/tree/main/backend',
+    highlights: [
+      'Dual-layer verification combining deterministic AST/security rules (Ruff, Semgrep) with LLM review.',
+      'Production-structured backend with Alembic database migrations, Pydantic settings, and Pytest suite.',
+      'Containerized local database stack via Docker Compose (PostgreSQL 16).',
+    ],
+    pipelineSteps: [
+      { label: 'Ingest', detail: 'Receives PR code & rule configuration' },
+      { label: 'Ruff', detail: 'Runs fast Python lint & code checks' },
+      { label: 'Semgrep', detail: 'Detects security & vulnerability patterns' },
+      { label: 'GenAI Review', detail: 'Generates contextual engineering feedback' },
+      { label: 'PostgreSQL', detail: 'Stores findings via SQLAlchemy & Alembic' },
+    ],
+  },
+  {
+    id: 'credit-intelligence',
+    name: 'Credit Intelligence — Loan Default Prediction',
+    subtitle: 'Explainable & Fairness-Aware Credit Risk Pipeline',
+    category: 'data-science',
+    categoryLabel: 'Data Science · Machine Learning',
+    featured: false,
+    description:
+      'A modular Python machine learning pipeline for loan default prediction—encompassing exploratory data analysis, controlled model experiments, explainability analysis, algorithmic fairness checks, economic framing, and interactive reporting.',
+    architectureSummary:
+      'Modular credit_intelligence Python package separating data preparation, EDA, modeling, fairness auditing, and reporting.',
+    technologies: ['Python', 'Machine Learning', 'Data Science', 'Pandas', 'EDA', 'Fairness & Explainability'],
+    githubUrl: 'https://github.com/bhavyasaisrii/KLH-CSE-2026-27-2420030594-loan-default-prediction',
+    highlights: [
+      'Structured package modules covering data.py, eda.py, models.py, experiments.py, explainability.py, and fairness.py.',
+      'Includes CLI tooling, automated report generation, and dashboard visual exploration.',
+    ],
+    pipelineSteps: [
+      { label: 'Data & EDA', detail: 'Feature inspection & distribution audit' },
+      { label: 'Modeling', detail: 'Controlled credit-risk experiments' },
+      { label: 'Explainability', detail: 'Feature attribution & interpretability' },
+      { label: 'Fairness', detail: 'Bias & group equity evaluation' },
+    ],
+  },
+  {
+    id: 'garuda-scanner',
+    name: 'GARUDA Network Security Scanner',
+    subtitle: 'WiFi Diagnostics & Threat Assessment Tool',
+    category: 'security-systems',
+    categoryLabel: 'Security Diagnostics · Python',
+    featured: false,
+    description:
+      'A local network security diagnostic tool featuring a Python backend and web interface for inspecting nearby WiFi encryption posture, connected devices, network traffic counters, and potential man-in-the-middle risk indicators.',
+    architectureSummary:
+      'Python Flask backend executing system network inspection routed to a real-time browser diagnostic interface.',
+    technologies: ['Python', 'Flask', 'JavaScript', 'HTML', 'CSS'],
+    githubUrl: 'https://github.com/bhavyasaisrii/GARUDA_PROJECT',
+    highlights: [
+      'Cross-platform local WiFi scanning interface with real-time security risk evaluation.',
+      'Dedicated diagnostic views for encryption posture and connected device visibility.',
+    ],
+    pipelineSteps: [
+      { label: 'Scanner', detail: 'Inspects nearby wireless interfaces' },
+      { label: 'Assessment', detail: 'Evaluates encryption & MITM indicators' },
+      { label: 'Traffic', detail: 'Tracks interface packet & byte counters' },
+      { label: 'Dashboard', detail: 'Renders diagnostics in browser UI' },
+    ],
+  },
+];
+
+export const EXPERIENCES: ExperienceEntry[] = [
+  {
+    id: 'deloitte-virtual-internship',
+    title: 'Data Analytics Job Simulation',
+    organization: 'Deloitte · Virtual Experience Program (Forage)',
+    category: 'Virtual Internship',
+    period: 'January 2026 – March 2026',
+    summary:
+      'Completed practical consulting and technical simulation tasks spanning structured data analysis and forensic technology investigation.',
+    deliverables: [
+      'Data analysis workflows for interpreting structured business and operational records.',
+      'Forensic technology exercises examining anomalies and investigative patterns.',
+    ],
+    certificateId: 'deloitte-cert',
   },
 ];
 
 export const EDUCATION_TIMELINE: EducationEntry[] = [
   {
     id: 'btech-klh',
-    level: 'B.Tech – Computer Science and Engineering',
+    level: 'B.Tech — Computer Science and Engineering',
     institution: 'KLH University',
     period: '2024 – 2028',
-    score: 'CGPA: 9.2',
-    poseId: 'notes',
+    score: '9.2 CGPA',
+    focus: 'Artificial Intelligence, Data Science, Algorithms, and Full-Stack Software Systems',
   },
   {
     id: 'intermediate-sc',
-    level: 'Intermediate',
-    institution: 'Aakash Institute',
-    score: 'Score: 8.0/10',
-    poseId: 'reading',
+    level: 'Intermediate Education',
+    institution: 'Sri Chaitanya',
+    score: '8.0 / 10',
   },
   {
     id: 'school-sc',
-    level: 'School Education',
+    level: 'Secondary School Education',
     institution: 'Sri Chaitanya',
-    score: 'Score: 506/600',
-    poseId: 'casual',
-  },
-];
-
-export const PROFESSIONAL_SKILLS: ProfessionalSkill[] = [
-  {
-    id: 'communication',
-    name: 'Communication',
-    description: 'Articulating technical concepts clearly across documentation, reviews, and team discussions.',
-  },
-  {
-    id: 'team-collaboration',
-    name: 'Team Collaboration',
-    description: 'Working smoothly with peers across frontend, backend, and research tasks using Git workflows.',
-  },
-  {
-    id: 'problem-solving',
-    name: 'Problem Solving',
-    description: 'Breaking down ambiguous engineering challenges into structured, testable components.',
-  },
-  {
-    id: 'critical-thinking',
-    name: 'Critical Thinking',
-    description: 'Evaluating architectural trade-offs, edge cases, and data quality before implementation.',
-  },
-  {
-    id: 'adaptability',
-    name: 'Adaptability',
-    description: 'Picking up new frameworks, AI SDKs, and cloud tooling rapidly across evolving projects.',
-  },
-  {
-    id: 'time-management',
-    name: 'Time Management',
-    description: 'Balancing B.Tech CSE coursework, certifications, and project delivery milestones reliably.',
-  },
-  {
-    id: 'presentation-skills',
-    name: 'Presentation Skills',
-    description: 'Demonstrating live prototypes, workflows, and outcomes concisely to technical and general audiences.',
-  },
-  {
-    id: 'creative-thinking',
-    name: 'Creative Thinking',
-    description: 'Designing intuitive user experiences and expressive multi-agent workflows from first principles.',
-  },
-];
-
-export const TECHNICAL_HIGHLIGHTS: string[] = [
-  'Python',
-  'JavaScript',
-  'React.js',
-  'FastAPI',
-  'LangGraph',
-  'Google Gemini API',
-  'HTML & CSS',
-  'Data Science Fundamentals',
-  'Cloud Practitioner (AWS)',
-  'Azure AI Fundamentals',
-  'Git & GitHub',
-];
-
-export interface ActivityItem {
-  id: string;
-  title: string;
-  category: string;
-  description: string;
-}
-
-export const EXPERIENCES: ExperienceEntry[] = [
-  {
-    id: 'deloitte-virtual-internship',
-    title: 'Deloitte – Data Analytics Job Simulation',
-    organization: 'Deloitte (Issued via Forage)',
-    category: 'Virtual Internship',
-    period: 'January 2026 – March 2026',
-    summary: 'Completed practical tasks in Data analysis and Forensic technology.',
-    certificateId: 'deloitte-cert',
-    poseId: 'celebrate',
-  },
-];
-
-export const ACTIVITIES: ActivityItem[] = [
-  {
-    id: 'painting',
-    title: 'Painting & Visual Art',
-    category: 'Creative Expression',
-    description:
-      'Exploring color harmony, composition, and visual storytelling through painting—bringing an eye for aesthetics and balance into UI design.',
-  },
-  {
-    id: 'communication',
-    title: 'Communication & Presentations',
-    category: 'Interpersonal',
-    description:
-      'Sharing technical ideas clearly during project demonstrations, study discussions, and collaborative peer sessions.',
-  },
-  {
-    id: 'teamwork',
-    title: 'Teamwork & Technical Activities',
-    category: 'Collaboration',
-    description:
-      'Participating in campus technical activities, collaborative project builds, and group problem-solving sprints.',
-  },
-  {
-    id: 'creativity',
-    title: 'Creative Problem Exploration',
-    category: 'Innovation',
-    description:
-      'Connecting analytical computer science foundations with imaginative ideas to craft user-friendly software experiences.',
+    score: '506 / 600',
   },
 ];
 
@@ -255,7 +343,7 @@ export const INITIAL_CERTIFICATIONS: CertificationItem[] = [
     expiryDate: 'April 1, 2029',
     validationNumber: '336de560a6d141489295c7a872d44979',
     verificationUrl: 'https://aws.amazon.com/verification',
-    verificationLabel: 'Verify Credential',
+    verificationLabel: 'Verify on AWS',
     imageSrc: '/assets/aistudio/image_f94530a7.png',
     allowsUpload: false,
   },
@@ -268,61 +356,59 @@ export const INITIAL_CERTIFICATIONS: CertificationItem[] = [
     certificationNumber: '5CC8D4-3087ZF',
     verificationUrl:
       'https://learn.microsoft.com/api/credentials/share/en-us/BhavyaSaiSri-8498/64C4A0B5B6AD7F26?sharingId=348AB7CE065C28C',
-    verificationLabel: 'View Credential',
+    verificationLabel: 'Verify on Microsoft Learn',
     imageSrc: '/assets/aistudio/image_a00b1042.png',
     allowsUpload: false,
   },
   {
-    id: 'nvidia-data-science',
-    title: 'NVIDIA – Fundamentals of Accelerated Data Science',
-    issuer: 'NVIDIA Deep Learning Institute',
-    allowsUpload: true,
-  },
-  {
     id: 'deloitte-cert',
-    title: 'Deloitte – Data Analytics Job Simulation',
-    issuer: 'Deloitte · Issued by Forage',
+    title: 'Deloitte — Data Analytics Job Simulation',
+    issuer: 'Deloitte · Issued via Forage',
     issueDate: 'March 4, 2026',
     validationNumber: 'jW6PNhAqPH4Yfw2S3',
     credentialId: '697756d838ec8aba41f3296a',
     imageSrc: '/assets/aistudio/image_b11a1cac.png',
     allowsUpload: false,
   },
+  {
+    id: 'nvidia-data-science',
+    title: 'NVIDIA — Fundamentals of Accelerated Data Science',
+    issuer: 'NVIDIA Deep Learning Institute',
+    allowsUpload: true,
+  },
 ];
 
-export const RESUME_TEXT = `BHAVYA SAI SRI
-B.Tech CSE | AI Enthusiast
-Email: bandarupallibhavya30@gmail.com
-GitHub: https://github.com/bhavyasaisrii
-LinkedIn: https://www.linkedin.com/in/bhavya-bandarupalli-a948bb385/
-
-ABOUT
-I'm Bhavya Sai Sri, a Computer Science Engineering undergraduate passionate about Artificial Intelligence, Data Science and building meaningful technology solutions. I enjoy exploring new technologies, developing projects, participating in technical activities and continuously improving my skills.
-
-EDUCATION
-- B.Tech – Computer Science and Engineering | KLH University (2024 – 2028) | CGPA: 9.2
-- Intermediate | Aakash Institute | Score: 8.0/10
-- School Education | Sri Chaitanya | Score: 506/600
-
-FEATURED PINNED PROJECT
-AgentFlow — Multi-Agent AI Workflow Automation
-- Live Demo: https://agentflow-b1e.pages.dev
-- GitHub Repository: https://github.com/bhavyasaisrii/AgentFlow
-- Stack: React.js, Vite, JavaScript, CSS, Python, FastAPI, LangGraph, Google Gemini API
-- Coordinates five specialized agents (Manager, Research, Analysis, Execution, Reviewer) to process tasks and generate structured results.
-
-EXPERIENCE
-- Deloitte – Data Analytics Job Simulation (Virtual Internship · January 2026 – March 2026) · Practical tasks in Data analysis & Forensic technology
-
-CERTIFICATIONS
-- AWS Certified Cloud Practitioner (Validation: 336de560a6d141489295c7a872d44979)
-- Microsoft Certified: Azure AI Fundamentals (AI-900) (Credential ID: 64C4A0B5B6AD7F26)
-- Deloitte – Data Analytics Job Simulation (Issued March 4, 2026 · Verification: 697756d838ec8aba41f3296a)
-- NVIDIA – Fundamentals of Accelerated Data Science
-
-PROFESSIONAL SKILLS
-Communication · Team Collaboration · Problem Solving · Critical Thinking · Adaptability · Time Management · Presentation Skills · Creative Thinking
-
-ACTIVITIES & INTERESTS
-Painting & Visual Art · Communication & Presentations · Teamwork & Technical Activities · Creative Problem Exploration
-`;
+export const ACTIVITIES: ActivityItem[] = [
+  {
+    id: 'technical-participation',
+    index: '01',
+    title: 'Hackathons & Collaborative Builds',
+    category: 'Technical Engagement',
+    description:
+      'Participating in university coding challenges and collaborative engineering sprints—turning problem statements into scoped, working prototypes under tight timelines.',
+  },
+  {
+    id: 'communication',
+    index: '02',
+    title: 'Technical Presentations',
+    category: 'Architecture & Clarity',
+    description:
+      'Presenting AI workflow architectures, machine learning experiment findings, and project demos clearly to mentors, faculty panels, and engineering peers.',
+  },
+  {
+    id: 'painting',
+    index: '03',
+    title: 'Painting & Visual Arts',
+    category: 'Creative Practice',
+    description:
+      'Practicing painting and visual composition—sharpening instincts for color restraint, visual hierarchy, balance, and thoughtful interface design.',
+  },
+  {
+    id: 'continuous-learning',
+    index: '04',
+    title: 'Self-Directed Cloud & AI Study',
+    category: 'Continuous Growth',
+    description:
+      'Combining undergraduate computer science theory with industry cloud certifications and open-source software development.',
+  },
+];

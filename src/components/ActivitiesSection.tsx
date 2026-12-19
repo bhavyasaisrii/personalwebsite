@@ -1,53 +1,47 @@
-import { Brush, Lightbulb, MessageSquare, Users } from 'lucide-react';
 import { ACTIVITIES } from '../data/portfolioData';
-import { SectionLayout } from './SectionLayout';
-
-const ACTIVITY_ICONS: Record<string, typeof Brush> = {
-  painting: Brush,
-  communication: MessageSquare,
-  teamwork: Users,
-  creativity: Lightbulb,
-};
 
 export function ActivitiesSection() {
   return (
-    <SectionLayout id="activities" poseId="think">
-      <div>
-        <div>
-          <p className="text-sm font-medium text-[#F472B6]">Beyond Code</p>
-          <h2 className="mt-2 font-serif-heading text-3xl font-bold tracking-tight text-[#F5F3FF] sm:text-4xl [text-wrap:balance]">
-            Activities &amp; Creative Interests
-          </h2>
-          <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#C4B5FD]/85">
-            Creative expression, collaborative engagement, and everyday habits that complement my engineering work.
+    <section
+      id="achievements"
+      className="relative z-10 border-t border-white/[0.08] py-16 sm:py-20 lg:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs tracking-wide text-[#A78BFA]">
+              07 · Engagement &amp; Craft
+            </p>
+            <h2 className="mt-2.5 font-serif-heading text-3xl font-semibold tracking-[-0.02em] text-[#F5F5FA] sm:text-4xl [text-wrap:balance]">
+              Achievements &amp; Activities
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-[#9E9DB8]">
+            Technical participation, collaborative builds, clear communication, and creative studio discipline alongside coursework.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {ACTIVITIES.map((activity) => {
-            const Icon = ACTIVITY_ICONS[activity.id] ?? Lightbulb;
-            return (
-              <article
-                key={activity.id}
-                className="rounded-2xl border border-white/10 bg-[#0B0E26]/75 backdrop-blur-md p-5 transition-colors duration-150 hover:border-[#C4B5FD]/35"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#C4B5FD]/25 bg-gradient-to-br from-[#7C3AED]/20 to-[#EC4899]/20 text-[#F472B6]">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-medium text-[#A78BFA]">{activity.category}</p>
-                    <h3 className="text-base font-semibold text-[#F5F3FF]">{activity.title}</h3>
-                  </div>
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-[#C4B5FD]/80">
-                  {activity.description}
-                </p>
-              </article>
-            );
-          })}
+        <div className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/[0.09] bg-white/[0.08] sm:grid-cols-2">
+          {ACTIVITIES.map((activity) => (
+            <article key={activity.id} className="bg-[#0B0F1E] p-6 sm:p-8">
+              <div className="flex items-baseline justify-between gap-4">
+                <p className="font-mono text-xs text-[#A78BFA]">{activity.category}</p>
+                <span className="font-mono text-xs text-[#9E9DB8] tabular-nums">
+                  {activity.index}
+                </span>
+              </div>
+
+              <h3 className="mt-2.5 font-serif-heading text-xl font-semibold text-[#F5F5FA]">
+                {activity.title}
+              </h3>
+
+              <p className="mt-3 text-sm leading-[1.7] text-[#9E9DB8]">
+                {activity.description}
+              </p>
+            </article>
+          ))}
         </div>
       </div>
-    </SectionLayout>
+    </section>
   );
 }
